@@ -788,6 +788,7 @@ function applyValues(v) {
 }
 const keep = () => { states[curS] = Object.assign({}, S); };            // le modifiche in corso appartengono allo stato attivo
 function goState(i) { if (i === curS || !states[i]) return; keep(); curS = i; applyValues(states[i]); statesUpd(); saveState(); }
+function nextState() { if (drag) return; if (states.length > 1) goState((curS + 1) % states.length); else notice('Only one state'); }      // tasto MOD
 function withUndo(text, f) {
   keep(); const old = states.slice(), oc = curS; f(); statesUpd(); saveState();
   notice(text, () => { states = old; curS = oc; applyValues(states[curS]); statesUpd(); saveState(); });
@@ -842,7 +843,7 @@ function releaseNote(src) {
 function releaseSource(prefix) { for (const s of [...down.keys()]) if (s.startsWith(prefix)) releaseNote(s); }
 function allOff() { down.clear(); count.clear(); E.send({ t: 'panic' }); sus = false; notesUpd(); }
 
-let sus = false, bendV = 0, modV = 0;
+let sus = false, bendV = 0, modV = 0, modUp = true;
 function notesUpd() {
   const ns = [...count.keys()].sort((a, b) => a - b).map(noteName);
   const mt = $('midTxt'), on = M.ports.size > 0; mt.textContent = ns.length === 1 ? ns[0] + ' · vel ' + vels.get([...count.keys()][0]) : ns.length ? ns.join(' ') : on ? '' : M.state === 'denied' ? 'MIDI denied' : M.state === 'ok' ? 'No keyboard' : 'No MIDI'; mt.classList.toggle('it', !ns.length && !on);
@@ -875,7 +876,7 @@ function midiMsg(port, ev) {
   else if (s === 0x80 || (s === 0x90 && b === 0)) { releaseNote(src); if (p) p.srcs.delete(src); }
   else if (s === 0xE0) { bendV = (((b << 7) | a) - 8192) / 8192; E.send({ t: 'bend', v: bendV }); notesUpd(); }
   else if (s === 0xB0) {
-    if (a === 1) { modV = b / 127; E.send({ t: 'mod', v: modV }); notesUpd(); }
+    if (a === 1) { if (b < modV || !b) modUp = true; else if (b > modV && modUp) { modUp = false; nextState(); } modV = b; }   // la nanoKEY2 manda una rampa: conta solo l'inizio della salita
     else if (a === 64) { sus = b >= 64; E.send({ t: 'sus', v: sus }); notesUpd(); }
     else if (a === 123 || a === 120) { releaseSource('m:'); E.send({ t: 'panic' }); }
   }
@@ -886,7 +887,7 @@ function midiScan() {
   M.access.inputs.forEach(inp => { if (inp.state === 'connected') now.set(inp.id, inp); });
   for (const [id, p] of M.ports) if (!now.has(id)) {               // scollegata: rilascia tutto quello che teneva
     for (const s of p.srcs) releaseNote(s); M.ports.delete(id); notice(p.name + ' disconnected');
-    if (!M.ports.size) { E.send({ t: 'sus', v: false }); E.send({ t: 'bend', v: 0 }); E.send({ t: 'mod', v: 0 }); sus = false; bendV = 0; modV = 0; releaseSource('m:'); E.send({ t: 'panic' }); notesUpd(); }
+    if (!M.ports.size) { E.send({ t: 'sus', v: false }); E.send({ t: 'bend', v: 0 }); sus = false; bendV = 0; modV = 0; modUp = true; releaseSource('m:'); E.send({ t: 'panic' }); notesUpd(); }
   }
   for (const [id, inp] of now) if (!M.ports.has(id)) {
     M.ports.set(id, { name: inp.name || 'MIDI', srcs: new Set() });
