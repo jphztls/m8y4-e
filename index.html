@@ -26,7 +26,7 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;backgr
 button,input,select{font:inherit;color:inherit;border-radius:0;letter-spacing:0}
 input{-webkit-user-select:text;user-select:text;touch-action:manipulation}
 select{touch-action:manipulation}
-#app{position:absolute;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{position:absolute;inset:0;display:flex;flex-direction:column;padding:max(env(safe-area-inset-top),env(safe-area-inset-bottom),var(--iy,0px)) max(env(safe-area-inset-left),env(safe-area-inset-right),var(--ix,0px))}
 /* barra */
 .gz-bar{flex:none;position:relative;z-index:2;display:flex;align-items:center;gap:14px;height:var(--bar-height);padding:0 14px;white-space:nowrap;overflow:hidden;background:var(--surface)}
 .gz-mode{flex:none;align-self:stretch;padding:0;background:none;border:0;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
@@ -764,7 +764,17 @@ for (const x of [bandsEl, ringsEl]) { x.addEventListener('pointerdown', e => liv
 
 /* ============ pagine e orientamento ============ */
 let wide = false; const PAGES = { p: 'Params', b: 'Sliders', c: 'Orbits' };
+/* notch: margini uguali sui lati opposti, cosi' l'app resta centrata. Alcuni browser (MIDIWeb Browser a schermo intero) non dichiarano
+   lo spazio della notch: se la pagina copre tutto lo schermo di un iPhone lo ricavo dalle misure del telefono */
+const NOTCH = { 812: 50, 844: 47, 852: 59, 874: 62, 896: 48, 912: 68, 926: 47, 932: 59, 956: 62 };
+function insets() {
+  const long = Math.max(screen.width, screen.height), n = navigator.maxTouchPoints > 0 && !/Android/i.test(navigator.userAgent) && NOTCH[long] || 0, land = innerWidth > innerHeight, st = document.documentElement.style;
+  const v = n && long - (land ? innerWidth : innerHeight) < n - 8 ? n : 0;      // meno di cosi': il browser lascia gia' libera la notch
+  st.setProperty('--iy', (land ? 0 : v) + 'px'); st.setProperty('--ix', (land ? v : 0) + 'px');
+}
+addEventListener('resize', () => { insets(); setTimeout(insets, 300); });
 function layout() {
+  insets();
   wide = innerWidth > innerHeight && innerHeight < 520; document.body.classList.toggle('wide', wide); document.body.dataset.page = page;
   dragEnd(); const cs = getComputedStyle($('app')), hh = $('app').clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (wide ? 42 : 50);
   document.documentElement.style.setProperty('--sh', Math.min(46, Math.floor(hh / (wide ? 13 : 24))) + 'px');      // alta quanto le righe dei parametri
