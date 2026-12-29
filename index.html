@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -31,7 +31,7 @@ select{touch-action:manipulation}
 .gz-bar{flex:none;position:relative;z-index:2;display:flex;align-items:center;gap:14px;height:var(--bar-height);padding:0 14px;white-space:nowrap;overflow:hidden;background:var(--surface)}
 .gz-mode{flex:none;align-self:stretch;padding:0;background:none;border:0;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
 .mid{flex:1;position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden}
-#midTxt{overflow:hidden;text-overflow:ellipsis}
+#midTxt{overflow:hidden;padding-right:3px;text-overflow:ellipsis}
 .gz-notice{position:absolute;inset:0 38px 0 0;padding-left:14px;display:flex;align-items:center;gap:18px;background:var(--surface);overflow:hidden;pointer-events:none;opacity:0}
 .tip{position:absolute;inset:0 38px 0 0;padding-left:14px;display:flex;gap:18px;align-items:center;overflow:hidden;background:var(--surface);font-variant-numeric:tabular-nums}
 .tip:empty{display:none}.tip span{flex:none}
@@ -76,11 +76,12 @@ select{touch-action:manipulation}
 .cellbtn.c{justify-content:center;text-align:center}
 /* stati: riga in alto, uguale in tutte le pagine */
 .states{flex:none;position:relative;z-index:2;display:flex;height:var(--sh);margin:var(--mt) 14px 0;border:1px solid var(--line);border-bottom:0;cursor:pointer}
-.states div{flex:1 1 0;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);font-variant-numeric:tabular-nums}
+.states div{flex:1 1 0;max-width:25%;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);font-variant-numeric:tabular-nums}
 .states div:first-child{border-left:0}
+.states div:last-child:not(:nth-child(n+4)){border-right:1px solid var(--line)}
 .states .on{background:var(--ink);color:var(--surface)}
 .states .to{box-shadow:inset 0 0 0 3px currentColor}
-body[data-page=c] .states,body[data-page=c] .states div{border-color:transparent}
+body[data-page=c] .states{border-bottom:1px solid var(--line)}
 .ghost{position:fixed;z-index:50;display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--surface);pointer-events:none}
 .params>:last-child{border-bottom-color:transparent}
 .it{font-style:italic}
@@ -122,15 +123,15 @@ body[data-page=c] .states,body[data-page=c] .states div{border-color:transparent
 </head>
 <body>
 <div id="app">
-  <div class="states" id="states" role="group" aria-label="Stati"></div>
+  <div class="states" id="states" role="group" aria-label="States"></div>
   <div class="pane" id="pane">
     <div class="params" id="params"><div class="osc" id="osc"></div></div>
   </div>
   <div class="pane" id="bands" hidden></div>
   <div class="rings" id="rings" hidden></div>
-  <div class="gz-bar"><span class="upper ttl">SYN-1</span><button class="gz-mode" id="mode">Parametri</button><span class="mid"><span class="gz-dot gz-dot--off" id="midDot"></span><span id="midTxt"></span></span><span class="gz-notice" id="notice" role="status" aria-live="polite"></span><span class="tip" id="tip"></span><button class="gz-theme" id="theme" aria-label="Tema chiaro o scuro"><span class="gz-dot"></span></button></div>
+  <div class="gz-bar"><span class="upper ttl">SYN-1</span><button class="gz-mode" id="mode">Params</button><span class="mid"><span id="midTxt"></span></span><span class="gz-notice" id="notice" role="status" aria-live="polite"></span><span class="tip" id="tip"></span><button class="gz-theme" id="theme" aria-label="Light or dark theme"><span class="gz-dot"></span></button></div>
 </div>
-<div id="start" class="scrim"><div class="big"><span class="upper" id="st-t">SYN-1</span><p id="st-p" style="line-height:1.3">Tocca per avviare l'audio. Il telefono lo richiede a ogni apertura.</p><button class="gz-btn go" id="st-b">Avvia l'audio</button></div></div>
+<div id="start" class="scrim"><div class="big"><span class="upper" id="st-t">SYN-1</span><p id="st-p" style="line-height:1.3">Tap to start the audio. The phone asks for this every time you open the app.</p><button class="gz-btn go" id="st-b">Start audio</button></div></div>
 <script type="text/plain" id="dsp">/* SYN-1 — motore audio. Lo stesso codice gira nell'AudioWorklet (o, se manca, sul thread principale). */
 class NKSynth {
   /* ---- mappe dei parametri normalizzati (0..1) ---- */
@@ -531,7 +532,7 @@ E.send = function (m) {
 E.start = async function () {
   if (this.ctx) { try { await this.ctx.resume(); } catch (e) {} return; }
   const AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) throw new Error('Web Audio non disponibile');
+  if (!AC) throw new Error('Web Audio not available');
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
   let ctx;
   try { ctx = new AC({ latencyHint: 'interactive' }); } catch (e) { ctx = new AC(); }
@@ -546,7 +547,7 @@ E.start = async function () {
       const node = new AudioWorkletNode(ctx, 'nk-synth', { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2] });
       node.port.onmessage = ev => onStat(ev.data);
       node.connect(ctx.destination); this.node = node; this.mode = 'worklet'; ok = true;
-    } catch (e) { console.warn('AudioWorklet non disponibile, uso il metodo di riserva', e); }
+    } catch (e) { console.warn('AudioWorklet not available, using the fallback', e); }
   }
   if (!ok) {
     this.synth = new NKS(ctx.sampleRate);
@@ -573,15 +574,15 @@ const OK = ['tab', 'morph', 'lev', 'semi', 'fine', 'shape', 'dest', 'rate', 'dep
 const KEYS = [1, 2, 3].flatMap(o => OK.map(k => o + k)).concat(['att', 'rel', 'filt', 'res', 'dtime', 'dfb', 'dmix', 'vol', 'arp', 'atempo', 'astep', 'aoct', 'agate']);
 const DEF = { att: 0.15, rel: 0.45, filt: 0.5, res: 0.15, dtime: 0.5, dfb: 0.35, dmix: 0.2, vol: 0.7, arp: 0, atempo: 0.613, astep: 3, aoct: 1, agate: 0.5 };
 for (const o of [1, 2, 3]) Object.assign(DEF, { [o + 'tab']: 0, [o + 'morph']: 0.25, [o + 'lev']: o === 1 ? 0.8 : 0, [o + 'semi']: 0, [o + 'fine']: 0.5, [o + 'shape']: 0, [o + 'dest']: 0, [o + 'rate']: 0.5, [o + 'depth']: 0 });
-const TABS = ['Classica', 'Armoniche', 'Organo', 'Voce', 'Sync', 'FM', 'Piega', 'Digitale'];
-const SHAPES = ['Sin', 'Tri', 'Qua', 'Cas', 'Sync'];
-const DESTS = ['Pitch', 'Morph', 'Filtro', 'Risonanza', 'Delay tempo', 'Delay feedback', 'Livello'];
-const ARPS = ['Spento', 'Su', 'Giù', 'Su e giù', 'A caso', 'Come suonate'], STEPS = ['1/4', '1/8', '1/8T', '1/16', '1/32'];
+const TABS = ['Classic', 'Harmonic', 'Organ', 'Voice', 'Sync', 'FM', 'Fold', 'Digital'];
+const SHAPES = ['Sin', 'Tri', 'Sqr', 'Rnd', 'Sync'];
+const DESTS = ['Pitch', 'Morph', 'Filter', 'Resonance', 'Delay time', 'Delay feedback', 'Level'];
+const ARPS = ['Off', 'Up', 'Down', 'Up and down', 'Random', 'As played'], STEPS = ['1/4', '1/8', '1/8T', '1/16', '1/32'];
 const S = Object.assign({}, DEF);
 let osc = 1, page = 'p';
 let pick = new Set(['1morph', 'filt', 'res', 'dmix']);
 
-const nf = (x, d) => x.toFixed(d).replace('.', ',');
+const nf = (x, d) => x.toFixed(d);
 const fSec = s => s < 0.995 ? Math.round(s * 1000) + ' ms' : nf(s, s < 9.95 ? 1 : 0) + ' s';
 const pct = t => Math.round(t * 100) + '';
 const sg = n => (n > 0 ? '+' : '') + n;
@@ -589,26 +590,26 @@ const sg = n => (n > 0 ? '+' : '') + n;
 const P = [
   { k: 'tab', n: 'Wavetable', f: v => TABS[v], o: 1, r: [0, 7], l: TABS },
   { k: 'morph', n: 'Morph', f: pct, o: 1 },
-  { k: 'lev', n: 'Livello', f: t => t < 0.005 ? 'spento' : pct(t), o: 1 },
-  { k: 'semi', n: 'Nota', f: sg, o: 1, c: 1, r: [-24, 24] },
+  { k: 'lev', n: 'Level', f: t => t < 0.005 ? 'off' : pct(t), o: 1 },
+  { k: 'semi', n: 'Note', f: sg, o: 1, c: 1, r: [-24, 24] },
   { k: 'fine', n: 'Fine', f: t => sg(Math.round(t * 100 - 50)), o: 1, c: 1 },
-  { k: 'shape', n: 'LFO forma', f: v => SHAPES[v], r: [0, 4], l: SHAPES, cells: 1, o: 1 },
+  { k: 'shape', n: 'LFO shape', f: v => SHAPES[v], r: [0, 4], l: SHAPES, cells: 1, o: 1 },
   { k: 'dest', n: 'LFO dest.', f: v => DESTS[v], r: [0, 6], l: DESTS, o: 1 },
-  { k: 'rate', n: 'LFO velocità', f: t => { const h = NKS.rateHz(t); return nf(h, h < 1 ? 2 : h < 10 ? 1 : 0) + ' Hz'; }, o: 1 },
-  { k: 'depth', n: 'LFO profond.', f: pct, o: 1 },
-  { k: 'att', n: 'Attacco', f: t => fSec(NKS.attSec(t)) },
-  { k: 'rel', n: 'Rilascio', f: t => fSec(NKS.relSec(t)) },
-  { k: 'filt', n: 'Filtro', f: t => { const f = NKS.filtVal(t); return Math.abs(f) < 0.03 ? 'aperto' : (f < 0 ? 'LP ' : 'HP ') + Math.round(Math.abs(f) * 100); }, c: 1 },
-  { k: 'res', n: 'Risonanza', f: pct },
-  { k: 'dtime', n: 'Delay tempo', f: t => fSec(NKS.delaySec(t)) },
+  { k: 'rate', n: 'LFO rate', f: t => { const h = NKS.rateHz(t); return nf(h, h < 1 ? 2 : h < 10 ? 1 : 0) + ' Hz'; }, o: 1 },
+  { k: 'depth', n: 'LFO depth', f: pct, o: 1 },
+  { k: 'att', n: 'Attack', f: t => fSec(NKS.attSec(t)) },
+  { k: 'rel', n: 'Release', f: t => fSec(NKS.relSec(t)) },
+  { k: 'filt', n: 'Filter', f: t => { const f = NKS.filtVal(t); return Math.abs(f) < 0.03 ? 'open' : (f < 0 ? 'LP ' : 'HP ') + Math.round(Math.abs(f) * 100); }, c: 1 },
+  { k: 'res', n: 'Resonance', f: pct },
+  { k: 'dtime', n: 'Delay time', f: t => fSec(NKS.delaySec(t)) },
   { k: 'dfb', n: 'Delay feedb.', f: pct },
   { k: 'dmix', n: 'Delay mix', f: pct },
   { k: 'vol', n: 'Volume', f: pct },
-  { k: 'arp', n: 'Arpeggio', f: v => ARPS[v], r: [0, 5], l: ARPS },
-  { k: 'atempo', n: 'Arp. tempo', f: t => Math.round(NKS.bpm(t)) + ' bpm' },
-  { k: 'astep', n: 'Arp. passo', f: v => STEPS[v], r: [0, 4], l: STEPS, cells: 1 },
-  { k: 'aoct', n: 'Arp. ottave', f: v => v + '', r: [1, 4], l: ['1', '2', '3', '4'], cells: 1 },
-  { k: 'agate', n: 'Arp. durata', f: pct },
+  { k: 'arp', n: 'Arp mode', f: v => ARPS[v], r: [0, 5], l: ARPS },
+  { k: 'atempo', n: 'Arp tempo', f: t => Math.round(NKS.bpm(t)) + ' bpm' },
+  { k: 'astep', n: 'Arp step', f: v => STEPS[v], r: [0, 4], l: STEPS, cells: 1 },
+  { k: 'aoct', n: 'Arp octaves', f: v => v + '', r: [1, 4], l: ['1', '2', '3', '4'], cells: 1 },
+  { k: 'agate', n: 'Arp gate', f: pct },
 ];
 const PK = {}; for (const p of P) if (p.o) for (const o of [1, 2, 3]) PK[o + p.k] = p; else PK[p.k] = p;
 PK['1shape'] = Object.assign({}, PK['1shape'], { r: [0, 3] });                 // Sync esiste solo per gli oscillatori 2 e 3
@@ -648,7 +649,7 @@ function refresh(k) {
    cosi' si sente subito. Non per filtro e delay, che sono comuni e si sommerebbero. */
 function syncFrom1() { const d = S['1dest']; if (S[osc + 'depth'] === 0 && (d < 2 || d === 6)) { setParam(osc + 'dest', d, true); setParam(osc + 'depth', S['1depth'], true); } }
 function mkPick(p) {
-  const b = el('button', 'pick'); const d = el('span', 'gz-dot'); b.appendChild(d); b.setAttribute('aria-label', 'Mostra ' + p.n + ' in Bande e Cerchi');
+  const b = el('button', 'pick'); const d = el('span', 'gz-dot'); b.appendChild(d); b.setAttribute('aria-label', 'Show ' + p.n + ' in Sliders and Orbits');
   const updPick = () => { const on = pick.has(key(p)); d.classList.toggle('gz-dot--off', !on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
   b.onclick = () => { const k = key(p); pick.has(k) ? pick.delete(k) : pick.add(k); updPick(); saveState(); };
   return [b, updPick];
@@ -689,7 +690,7 @@ for (const p of P) {
 const updAll = () => { for (const p of P) faders[p.k].upd(); };
 /* i tre oscillatori: onda disegnata, tocco = scelgo quale regolare */
 const oscB = [1, 2, 3].map(o => {
-  const b = el('button'); b.setAttribute('aria-label', 'Oscillatore ' + o); b.innerHTML = '<svg><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>' + o + '</b><i>spento</i>';
+  const b = el('button'); b.setAttribute('aria-label', 'Oscillator ' + o); b.innerHTML = '<svg><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>' + o + '</b><i>off</i>';
   b.onclick = () => { osc = o; oscSel(); updAll(); saveState(); }; $('osc').appendChild(b); return b;
 });
 const oscSel = () => oscB.forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === osc ? 'true' : 'false'));
@@ -699,7 +700,7 @@ const bandsEl = $('bands'), ringsEl = $('rings'), tip = $('tip');
 const HOT = new Set(), G = new Map(); let R = null, lastTap = {};
 const KEYS_L = [1, 2, 3].flatMap(o => P.filter(p => p.o).map(p => o + p.k)).concat(P.filter(p => !p.o).map(p => p.k));
 const live = () => KEYS_L.filter(k => pick.has(k));
-const EMPTY = 'Nessun parametro. In Parametri tocca il pallino di quelli che vuoi qui.';
+const EMPTY = 'No parameters. In Params, tap the dot of the ones you want here.';
 function split(tot, n) { const u = tot - (n - 1), q = Math.floor(u / n), r = u - q * n; return Array.from({ length: n }, (_, i) => q + (i < r ? 1 : 0)); }
 function drawBands() {
   const L = live(), n = L.length, W = bandsEl.clientWidth, H = bandsEl.clientHeight, dir = wide ? 'w' : 'h'; bandsEl.textContent = '';
@@ -762,7 +763,7 @@ function liveEnd(e) { const g = G.get(e.pointerId); if (!g) return; G.delete(e.p
 for (const x of [bandsEl, ringsEl]) { x.addEventListener('pointerdown', e => liveDown(e)); x.addEventListener('pointermove', liveMove); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) x.addEventListener(t, liveEnd); }
 
 /* ============ pagine e orientamento ============ */
-let wide = false; const PAGES = { p: 'Parametri', b: 'Bande', c: 'Cerchi' };
+let wide = false; const PAGES = { p: 'Params', b: 'Sliders', c: 'Orbits' };
 function layout() {
   wide = innerWidth > innerHeight && innerHeight < 520; document.body.classList.toggle('wide', wide); document.body.dataset.page = page;
   dragEnd(); const cs = getComputedStyle($('app')), hh = $('app').clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - (wide ? 42 : 50);
@@ -774,11 +775,13 @@ function layout() {
 $('mode').onclick = () => { const o = Object.keys(PAGES); page = o[(o.indexOf(page) + 1) % 3]; layout(); saveState(); };
 new ResizeObserver(() => { if (layout.ready) layout(); }).observe($('app'));
 
-/* ============ stati: 8 posti, ognuno con tutti i parametri (anche delay e arpeggiatore) ============
-   tocco = passo a quello stato, e ogni modifica resta li'; trascino su un posto vuoto = copia, su uno pieno = sovrascrivo, in giu' = elimino */
-const NS = 8, stEl = $('states'); let states = new Array(NS).fill(null), curS = 0, drag = null;
-const stC = states.map((_, i) => { const d = el('div'); d.setAttribute('role', 'button'); stEl.appendChild(d); return d; });
-function statesUpd() { stC.forEach((d, i) => { d.textContent = states[i] ? i + 1 : '–'; d.classList.toggle('on', i === curS); d.setAttribute('aria-label', 'Stato ' + (i + 1) + (states[i] ? '' : ', vuoto')); }); }
+/* ============ stati: da 1 a 10, ognuno con tutti i parametri (anche delay e arpeggiatore) ============
+   tocco = passo a quello stato, e ogni modifica resta li'; tocco + = stato nuovo col suono iniziale;
+   trascino su + = copia, su un altro stato = sovrascrivo, in giu' = elimino */
+const NS = 10, stEl = $('states'); let states = [], curS = 0, drag = null, stC = [];      // 10 = quanti ne stanno in verticale con un posto toccabile
+function statesUpd() {
+  stEl.textContent = ''; stC = states.map((_, i) => i + 1).concat(states.length < NS ? ['+'] : []).map((t, i) => { const d = el('div', i === curS ? 'on' : '', t); d.setAttribute('role', 'button'); d.setAttribute('aria-label', t === '+' ? 'New state' : 'State ' + t); stEl.appendChild(d); return d; });
+}
 function applyValues(v) {
   for (const k of KEYS) { S[k] = v[k]; E.send({ t: 'p', k, v: v[k] }); }
   updAll(); wantWave = true; live().forEach(liveUpd); for (const g of G.values()) g.t = getT(g.k);
@@ -790,16 +793,15 @@ function withUndo(text, f) {
   notice(text, () => { states = old; curS = oc; applyValues(states[curS]); statesUpd(); saveState(); });
 }
 function dropState(a, b) {
-  if (b === 'x') withUndo('Eliminato ' + (a + 1), () => {
-    states[a] = null; if (a !== curS) return;
-    let j = -1; for (let d = 1; d < NS && j < 0; d++) j = states[a - d] ? a - d : states[a + d] ? a + d : -1;
-    if (j < 0) { states[a] = Object.assign({}, DEF); j = a; }             // era l'ultimo: torna al suono iniziale
-    curS = j; applyValues(states[j]);
+  if (b === 'x') withUndo('Deleted ' + (a + 1), () => {
+    if (states.length === 1) states = [Object.assign({}, DEF)]; else states.splice(a, 1);      // l'ultimo rimasto torna al suono iniziale
+    const was = curS; if (curS > a || curS >= states.length) curS--; curS = Math.max(0, curS); if (was === a) applyValues(states[curS]);
   });
-  else if (states[b]) withUndo('Sovrascritto ' + (b + 1), () => { states[b] = Object.assign({}, states[a]); if (b === curS) applyValues(states[b]); });
-  else { keep(); states[b] = Object.assign({}, states[a]); statesUpd(); saveState(); notice((a + 1) + ' copiato in ' + (b + 1)); }
+  else if (b < states.length) withUndo('Replaced ' + (b + 1), () => { states[b] = Object.assign({}, states[a]); if (b === curS) applyValues(states[b]); });
+  else { keep(); states.push(Object.assign({}, states[a])); statesUpd(); saveState(); notice((a + 1) + ' copied to ' + states.length); }
 }
-const slotAt = (x, y, m) => { const r = stEl.getBoundingClientRect(); return x < r.left || x >= r.right || y < r.top - 40 || y > r.bottom + m ? -1 : Math.min(NS - 1, Math.floor((x - r.left) / r.width * NS)); };
+function addState() { keep(); states.push(Object.assign({}, DEF)); curS = states.length - 1; applyValues(states[curS]); statesUpd(); saveState(); }
+const slotAt = (x, y, m) => { const r = stEl.getBoundingClientRect(); return y < r.top - 40 || y > r.bottom + m ? -1 : stC.findIndex(d => { const q = d.getBoundingClientRect(); return x >= q.left && x < q.right; }); };
 function dragEnd() { if (!drag) return; if (drag.gh) drag.gh.remove(); stC.forEach(d => d.classList.remove('to')); drag = null; tip.textContent = ''; }
 stEl.addEventListener('pointerdown', e => { e.preventDefault(); if (drag) return; const i = slotAt(e.clientX, e.clientY, 0); if (i < 0) return; drag = { id: e.pointerId, a: i, x: e.clientX, y: e.clientY, gh: null, b: i }; try { stEl.setPointerCapture(e.pointerId); } catch (x) {} });
 stEl.addEventListener('pointermove', e => {
@@ -808,11 +810,11 @@ stEl.addEventListener('pointermove', e => {
   drag.gh.style.left = e.clientX - drag.w / 2 + 'px'; drag.gh.style.top = e.clientY - drag.h / 2 + 'px';
   const s = slotAt(e.clientX, e.clientY, 24), down = e.clientY > stEl.getBoundingClientRect().bottom + 48;
   drag.b = down ? 'x' : s; stC.forEach((d, i) => d.classList.toggle('to', i === s && s !== drag.a));
-  const n = drag.a + 1; tip.textContent = ''; tip.appendChild(el('span', null, down ? 'Elimina ' + n : s < 0 || s === drag.a ? 'Stato ' + n : (states[s] ? 'Sovrascrivi ' + (s + 1) + ' con ' : 'Copia in ' + (s + 1) + ' lo stato ') + n));
+  const n = drag.a + 1; tip.textContent = ''; tip.appendChild(el('span', null, down ? 'Delete ' + n : s < 0 || s === drag.a ? 'State ' + n : states[s] ? 'Replace ' + (s + 1) + ' with ' + n : 'Copy ' + n + ' to ' + (s + 1)));
 });
 stEl.addEventListener('pointerup', e => {
   if (!drag || drag.id !== e.pointerId) return; const d = drag; dragEnd();
-  if (!d.gh) { if (states[d.a]) goState(d.a); else notice('Vuoto: trascina qui uno stato'); }
+  if (!d.gh) { if (states[d.a]) goState(d.a); else addState(); }
   else if (d.b === 'x' || (d.b >= 0 && d.b !== d.a)) dropState(d.a, d.b);
 });
 for (const t of ['pointercancel', 'lostpointercapture']) stEl.addEventListener(t, e => { if (drag && drag.id === e.pointerId) dragEnd(); });
@@ -843,7 +845,7 @@ function allOff() { down.clear(); count.clear(); E.send({ t: 'panic' }); sus = f
 let sus = false, bendV = 0, modV = 0;
 function notesUpd() {
   const ns = [...count.keys()].sort((a, b) => a - b).map(noteName);
-  const mt = $('midTxt'), on = M.ports.size > 0; $('midDot').classList.toggle('gz-dot--off', !on); mt.textContent = ns.length === 1 ? ns[0] + ' · vel ' + vels.get([...count.keys()][0]) : ns.length ? ns.join(' ') : on ? '' : M.state === 'denied' ? 'MIDI negato' : M.state === 'ok' ? 'MIDI in attesa' : 'MIDI assente'; mt.classList.toggle('it', !ns.length && !on);
+  const mt = $('midTxt'), on = M.ports.size > 0; mt.textContent = ns.length === 1 ? ns[0] + ' · vel ' + vels.get([...count.keys()][0]) : ns.length ? ns.join(' ') : on ? '' : M.state === 'denied' ? 'MIDI denied' : M.state === 'ok' ? 'No keyboard' : 'No MIDI'; mt.classList.toggle('it', !ns.length && !on);
 }
 
 /* i browser spostano da soli un tocco vicino al bordo sul pulsante accanto: se il dito era su un
@@ -883,13 +885,13 @@ function midiScan() {
   const now = new Map();
   M.access.inputs.forEach(inp => { if (inp.state === 'connected') now.set(inp.id, inp); });
   for (const [id, p] of M.ports) if (!now.has(id)) {               // scollegata: rilascia tutto quello che teneva
-    for (const s of p.srcs) releaseNote(s); M.ports.delete(id); notice(p.name + ' scollegato');
+    for (const s of p.srcs) releaseNote(s); M.ports.delete(id); notice(p.name + ' disconnected');
     if (!M.ports.size) { E.send({ t: 'sus', v: false }); E.send({ t: 'bend', v: 0 }); E.send({ t: 'mod', v: 0 }); sus = false; bendV = 0; modV = 0; releaseSource('m:'); E.send({ t: 'panic' }); notesUpd(); }
   }
   for (const [id, inp] of now) if (!M.ports.has(id)) {
     M.ports.set(id, { name: inp.name || 'MIDI', srcs: new Set() });
     inp.onmidimessage = ev => midiMsg(inp, ev);
-    notice((inp.name || 'MIDI') + ' collegato');
+    notice((inp.name || 'MIDI') + ' connected');
   }
   midiUpd();
 }
@@ -906,13 +908,13 @@ const startEl = $('start');
 function audioState() {
   const run = E.ctx && E.ctx.state === 'running';
   if (run) { startEl.hidden = true; }
-  else if (E.ctx && E.ready) { allOff(); $('st-p').textContent = "L'audio si è fermato (telefono occupato o app in secondo piano). Tocca per riprendere."; $('st-b').textContent = 'Riprendi'; startEl.hidden = false; }
+  else if (E.ctx && E.ready) { allOff(); $('st-p').textContent = "The audio has stopped (phone busy or app in the background). Tap to resume."; $('st-b').textContent = 'Resume'; startEl.hidden = false; }
 }
 async function startAudio() {
-  try { await E.start(); } catch (e) { $('st-p').textContent = 'Errore — audio non disponibile su questo browser.'; return; }
+  try { await E.start(); } catch (e) { $('st-p').textContent = 'Error: audio is not available in this browser.'; return; }
   if (E.ctx.state !== 'running') { try { await E.ctx.resume(); } catch (e) {} }
-  if (E.ctx.state === 'running') { startEl.hidden = true; notice('audio attivo' + (E.lat ? ' · ' + E.lat + ' ms' : '')); }
-  else { $('st-p').textContent = 'Tocca ancora per avviare l\'audio.'; }
+  if (E.ctx.state === 'running') { startEl.hidden = true; notice('audio on' + (E.lat ? ' · ' + E.lat + ' ms' : '')); }
+  else { $('st-p').textContent = 'Tap again to start the audio.'; }
   if (M.state === 'init') midiInit(); else if (M.access) midiScan();
 }
 startEl.addEventListener('click', startAudio);
@@ -948,7 +950,7 @@ let limT = 0;
 let nT = 0;
 function notice(t, act) {
   const n = $('notice'), off = () => { n.classList.remove('is-on'); n.textContent = ''; };
-  n.textContent = t; if (act) { const b = el('button', null, 'Annulla'); b.onclick = () => { off(); act(); }; n.appendChild(b); }
+  n.textContent = t; if (act) { const b = el('button', null, 'Undo'); b.onclick = () => { off(); act(); }; n.appendChild(b); }
   n.classList.add('is-on'); clearTimeout(nT); nT = setTimeout(off, act ? 6000 : 3200);
 }
 function setTheme(t) { document.documentElement.dataset.theme = t; $('tc').content = t === 'dark' ? '#000000' : '#ffffff'; wantWave = true; try { localStorage.setItem('syn1.theme', t); } catch (e) {} }
@@ -970,7 +972,7 @@ function loadState() {
   try { const th = localStorage.getItem('syn1.theme'); if (th === 'light' || th === 'dark') setTheme(th); else setTheme(matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); } catch (e) { setTheme('dark'); }
   try {
     const j = JSON.parse(localStorage.getItem('syn1.state') || 'null');
-    if (j && Array.isArray(j.states)) { states = states.map((_, i) => j.states[i] ? cleanState(j.states[i]) : null); curS = states[j.cur] ? j.cur : Math.max(0, states.findIndex(Boolean)); }
+    if (j && Array.isArray(j.states)) { const f = j.states.slice(0, NS), c = f[j.cur]; states = f.filter(Boolean).map(cleanState); curS = Math.max(0, f.filter(Boolean).indexOf(c)); }
     else if (j && j.S) {                                                 // dalle versioni precedenti: suono corrente nello stato 1, preset personali negli altri
       states[0] = cleanState(j.S); let u = []; try { u = JSON.parse(localStorage.getItem('syn1.user') || '[]'); } catch (e) {}
       if (Array.isArray(u)) u.filter(p => p && p.v).slice(0, NS - 1).forEach((p, i) => { states[i + 1] = cleanState(p.v); });
