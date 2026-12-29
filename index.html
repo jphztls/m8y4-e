@@ -46,15 +46,15 @@ body[data-page=p]:not(.wide) .mid>:not(.gz-notice){display:none}
 .pane{flex:1 1 0;min-height:0;margin:var(--mt) 14px 0;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;background:var(--surface)}
 .pane>*{flex:none}
 .params{flex:1 1 auto!important;min-height:0;display:flex;flex-direction:column}
-.osc{height:clamp(38px,7vh,56px);display:flex;border-bottom:1px solid var(--line)}
+.osc{flex:1 1 0;min-height:0;max-height:46px;display:flex;border-bottom:1px solid var(--line)}
 .osc button{flex:1 1 0;position:relative;padding:0;border:0;background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation}
 .osc button+button{border-left:1px solid var(--line)}
 .osc button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
 .osc svg{position:absolute;inset:0;width:100%;height:100%}
-.osc b{position:absolute;left:6px;top:3px;line-height:16px}
+.osc b{position:absolute;left:9px;top:0;bottom:0;display:flex;align-items:center}
 .osc i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .pick{align-self:stretch;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
-.row{flex:1 1 0;min-height:0;max-height:46px;display:grid;grid-template-columns:28px var(--label-width) minmax(0,1fr) 62px;align-items:center;gap:0;padding:0 var(--pad) 0 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.row{flex:1 1 0;min-height:0;max-height:46px;display:grid;grid-template-columns:28px var(--label-width) minmax(0,1fr) 68px;align-items:center;gap:0;padding:0 var(--pad) 0 0;border-bottom:1px solid var(--line);white-space:nowrap}
 .row>.lab{overflow:hidden;text-overflow:ellipsis}
 .row>.val{text-align:right;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
 .rail{position:relative;align-self:stretch;cursor:ew-resize}
@@ -68,34 +68,17 @@ body[data-page=p]:not(.wide) .mid>:not(.gz-notice){display:none}
 .gz-select select{width:100%;height:100%;padding:0 18px 0 0;border:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis;outline:none;touch-action:manipulation}
 .gz-select select option,.gz-select select optgroup{background:var(--surface);color:var(--ink)}
 .gz-select::after{content:"▾";position:absolute;right:0;top:0;bottom:0;display:flex;align-items:center;pointer-events:none}
-.btnrow{flex:1 1 0;min-height:0;max-height:46px;display:flex;border-bottom:1px solid var(--line)}
-.btnrow>*{flex:1 1 0;height:100%;padding:0 var(--pad);display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.btnrow>*+*{border-left:1px solid var(--line)}
-.btnrow>.mid{justify-content:center}
-.btnrow .lbl{flex:0 0 var(--label-width);font-style:italic}
-.btnrow.pre>.gz-select{flex:2 1 0}
 .cellbtn{border:0;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font:inherit;touch-action:manipulation}
 .cellbtn:active,.cellbtn[aria-pressed="true"]{background:var(--surface-inverse);color:var(--ink-inverse)}
 .cellbtn.c{justify-content:center;text-align:center}
-.status{flex:none;height:28px;display:flex;align-items:center;gap:var(--space-2);padding:0 var(--pad);border-bottom:1px solid var(--line);white-space:nowrap}
+.status{flex:1 1 0;min-height:0;max-height:46px;display:flex;align-items:center;gap:9px;padding:0 var(--pad) 0 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.params>:last-child{border-bottom-color:transparent}
 .status .dev{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
 .status .nt{flex:0 1 auto;text-align:right;overflow:hidden;text-overflow:ellipsis}
 .it{font-style:italic}
-.keys{flex:none;height:clamp(34px,7vh,52px);position:relative;display:flex;touch-action:none}
-.wk{flex:1 1 0;position:relative;border-right:1px solid var(--line);background:var(--surface)}
-.wk:last-child{border-right:0}
-.wk.on{background:var(--ink)}
-.bk{position:absolute;top:0;height:62%;background:var(--ink);z-index:2;box-shadow:0 0 0 1px var(--surface)}
-.bk.on{background:var(--surface);box-shadow:inset 0 0 0 1px var(--ink),0 0 0 1px var(--surface)}
-.keys.dim{opacity:1}
 /* modale e avvio */
 .scrim{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:var(--overlay);padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
 .scrim[hidden]{display:none}
-.modal{width:min(360px,100%);display:flex;flex-direction:column;padding:var(--pad);background:var(--surface);border:1px solid var(--line)}
-.modal .mt{height:28px;display:flex;align-items:center;border-bottom:1px solid var(--line);margin-bottom:var(--pad)}
-.modal p{line-height:var(--lead);padding:5px 0}
-.modal input[type=text]{width:100%;height:32px;border:0;border-bottom:1px solid var(--line);background:transparent;outline:none;padding:0;margin:6px 0 10px}
-.modal .acts{display:flex;gap:var(--space-2);margin-top:var(--pad);flex-wrap:wrap}
 .gz-btn{display:inline-flex;align-items:center;height:34px;padding:0 var(--pad);background:var(--surface);color:var(--ink);border:1px solid var(--line);font:inherit;white-space:nowrap;cursor:pointer;touch-action:manipulation}
 .gz-btn:active{background:var(--surface-inverse);color:var(--ink-inverse)}
 .gz-btn[hidden]{display:none}
@@ -119,11 +102,13 @@ body[data-page=p]:not(.wide) .mid>:not(.gz-notice){display:none}
 .empty{margin:auto;padding:14px;max-width:32ch;text-align:center}
 [hidden]{display:none!important}
 .wide{--bar-height:32px;--mt:10px}
-.wide .params{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(9,minmax(0,1fr));grid-auto-flow:column}
+.wide .params{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(12,minmax(0,1fr));grid-auto-flow:column}
 .wide .params>*{max-height:none}
-.wide .params>:nth-child(n+10){border-left:1px solid var(--line)}
-.wide .osc{height:clamp(30px,11vh,40px)}.wide .status{display:none}.wide .keys{height:clamp(24px,9vh,34px)}
-.wide .row,.wide .btnrow{line-height:1.2}
+.wide .params>.osc{grid-column:1/-1}
+.wide .params>:nth-child(n+13){border-left:1px solid var(--line)}
+.wide .params>:nth-child(12),.wide .params>:nth-child(23){border-bottom-color:transparent}
+.wide .status{display:none}
+.wide .row{line-height:1.2}
 :focus{outline:none}
 :focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 </style>
@@ -131,15 +116,13 @@ body[data-page=p]:not(.wide) .mid>:not(.gz-notice){display:none}
 <body>
 <div id="app">
   <div class="pane" id="pane">
-    <div class="osc" id="osc"></div>
-    <div class="params" id="params"></div>
+    <div class="params" id="params"><div class="osc" id="osc"></div></div>
   </div>
   <div class="pane" id="bands" hidden></div>
   <div class="rings" id="rings" hidden></div>
   <div class="gz-bar"><span class="upper">SYN-1</span><button class="gz-mode" id="mode">Parametri</button><span class="mid"><span class="gz-dot gz-dot--off" id="midDot"></span><span id="midTxt"></span><span class="gz-notice" id="notice" role="status" aria-live="polite"></span></span><span class="tip" id="tip"></span><button class="gz-theme" id="theme" aria-label="Tema chiaro o scuro"><span class="gz-dot"></span></button></div>
 </div>
 <div id="start" class="scrim"><div class="big"><span class="upper" id="st-t">SYN-1</span><p id="st-p" style="line-height:1.3">Tocca per avviare l'audio. Il telefono lo richiede a ogni apertura.</p><button class="gz-btn go" id="st-b">Avvia l'audio</button></div></div>
-<div id="modal" class="scrim" hidden><div class="modal" id="mbox"></div></div>
 <script type="text/plain" id="dsp">/* SYN-1 — motore audio. Lo stesso codice gira nell'AudioWorklet (o, se manca, sul thread principale). */
 class NKSynth {
   /* ---- mappe dei parametri normalizzati (0..1) ---- */
@@ -157,13 +140,15 @@ class NKSynth {
     this.sr = sr;
     this.p = { '1tab': 0, '1morph': 0.3, '1lev': 0.8, '1semi': 0, '1fine': 0.5, '2tab': 0, '2morph': 0.3, '2lev': 0, '2semi': 0, '2fine': 0.5,
       '3tab': 0, '3morph': 0.3, '3lev': 0, '3semi': 0, '3fine': 0.5, att: 0.2, rel: 0.5, filt: 0.5, res: 0.2, dtime: 0.55, dfb: 0.4, dmix: 0.2,
-      rate: 0.5, depth: 0, vol: 0.7, shape: 0, dest: 0 };
+      vol: 0.7, arp: 0, atempo: 0.613, astep: 3, aoct: 1, agate: 0.5 };
+    for (const o of [1, 2, 3]) Object.assign(this.p, { [o + 'rate']: 0.5, [o + 'depth']: 0, [o + 'shape']: 0, [o + 'dest']: 0 });
     this.sm = { '1morph': 0.3, '2morph': 0.3, '3morph': 0.3, '1lev': 0.8, '2lev': 0, '3lev': 0, '1fine': 0.5, '2fine': 0.5, '3fine': 0.5, filt: 0.5, res: 0.2, dtime: 0.55, dfb: 0.4, dmix: 0.2, vol: 0.7 };
     this.V = [];
     for (let i = 0; i < 6; i++) this.V.push({ stage: 0, note: -1, f: 0, g: 0, ph: [0, 0, 0], mip: [-1, -1, -1], src: [-1, -1, -1], lvl: 0, held: false, age: 0, pend: null });
     this.clock = 0;
     this.sus = false; this.bend = 0; this.bendS = 0; this.mod = 0; this.modS = 0;
-    this.lph = 0; this.lraw = 0; this.lout = 0; this.lrt = 0;  // LFO
+    // arpeggiatore: tasti tenuti, tempo al passo successivo e alla fine della nota (in campioni)
+    this.K = []; this.aMode = 0; this.aT = 0; this.aG = -1; this.aI = 0; this.aN = -1;
     // filtro: due SVF in serie (passa-basso e passa-alto), sempre entrambi nel percorso
     this.lp = { i1: 0, i2: 0 }; this.hp = { i1: 0, i2: 0 };
     // delay
@@ -172,7 +157,7 @@ class NKSynth {
     this.gPrev = 0; this.lim = 1;
     this.buf = new Float64Array(32); this.vb = new Float64Array(32); this.env = new Float64Array(32);
     this.tabs = new Array(8).fill(null);                        // tabelle 1..7, preparate fuori dal motore e spedite con 'tab'
-    this.O = [0, 1, 2].map(i => ({ tab: 0, m0: 0.3, m1: 0.3, g0: 0, g1: 0, r: 1, k: (i + 1) + '' }));
+    this.O = [0, 1, 2].map(i => ({ tab: 0, m0: 0.3, m1: 0.3, g0: 0, g1: 0, r: 1, lph: 0, lraw: 0, lrt: 0, lout: 0, k: (i + 1) + '' }));
     this.stat = { morph: [0.3, 0.3, 0.3], peak: 0, voices: 0, lim: 0 };
     this.fresh = true;
     this.lastG = null;
@@ -183,13 +168,48 @@ class NKSynth {
       case 'p': if (m.k in this.p) this.p[m.k] = +m.v; break;
       case 'tab': this.tabs[m.i | 0] = m.d; break;
       case 'pi': for (const k in m.p) if (k in this.p) this.p[k] = +m.p[k]; for (const k in this.sm) this.sm[k] = this.p[k]; this.fresh = true; break;
-      case 'on': this.noteOn(m.n | 0, +m.v); break;
-      case 'off': this.noteOff(m.n | 0); break;
+      case 'on': this.keyOn(m.n | 0, +m.v); break;
+      case 'off': this.keyOff(m.n | 0); break;
       case 'sus': this.setSus(!!m.v); break;
       case 'bend': this.bend = Math.max(-1, Math.min(1, +m.v)); break;
       case 'mod': this.mod = Math.max(0, Math.min(1, +m.v)); break;
       case 'panic': this.panic(); break;
     }
+  }
+
+  static stepBeats(i) { return [1, 0.5, 1 / 3, 0.25, 0.125][i] || 0.25; }
+  static bpm(t) { return 40 * Math.pow(6, t); }                 // 40 .. 240
+  /* ---- tasti: suonano subito, oppure alimentano l'arpeggiatore ---- */
+  keyOn(n, vel) {
+    if (!(vel > 0)) { this.keyOff(n); return; }
+    const first = this.K.length === 0; this.K = this.K.filter(k => k.n !== n); this.K.push({ n, v: vel, up: false });
+    if (!this.aMode) { this.noteOn(n, vel); return; }
+    if (first) { this.aI = 0; this.aT = 0; }                    // il primo tasto fa partire subito
+  }
+  keyOff(n) {
+    if (this.sus) { for (const k of this.K) if (k.n === n) k.up = true; } else this.K = this.K.filter(k => k.n !== n);
+    if (!this.aMode) this.noteOff(n);
+  }
+  arpOff() { if (this.aN < 0) return; for (const v of this.V) { if (v.pend && v.pend.n === this.aN) v.pend = null; if (v.note === this.aN && (v.stage === 1 || v.stage === 2)) { v.stage = 3; v.held = false; } } this.aN = -1; this.aG = -1; }
+  arpMode(m) {
+    if (!!m !== !!this.aMode) {
+      if (m) { for (const v of this.V) { v.pend = null; v.held = false; if (v.stage === 1 || v.stage === 2) v.stage = 3; } this.aI = 0; this.aT = 0; }
+      else { this.arpOff(); for (const k of this.K) this.noteOn(k.n, k.v); }
+    }
+    this.aMode = m;
+  }
+  arpStep() {
+    this.arpOff();
+    const L = this.aMode === 5 ? this.K.slice() : this.K.slice().sort((a, b) => a.n - b.n), Q = [], oc = Math.max(1, Math.min(4, this.p.aoct | 0));
+    for (let o = 0; o < oc; o++) for (const k of L) if (k.n + 12 * o < 128) Q.push({ n: k.n + 12 * o, v: k.v });
+    const N = Q.length; if (!N) return; let i = this.aI++;
+    switch (this.aMode) {
+      case 2: i = N - 1 - i % N; break;                                                  // giu'
+      case 3: { const T = Math.max(1, 2 * N - 2); i %= T; if (i >= N) i = T - i; break; }   // su e giu'
+      case 4: { let r = Math.floor(Math.random() * N); if (N > 1 && r === this.aL) r = (r + 1) % N; this.aL = r; i = r; break; }
+      default: i %= N;
+    }
+    this.noteOn(Q[i].n, Q[i].v); this.aN = Q[i].n;
   }
 
   noteOn(n, vel) {
@@ -216,10 +236,11 @@ class NKSynth {
   }
   setSus(on) {
     this.sus = on;
+    if (!on) this.K = this.K.filter(k => !k.up);
     if (!on) for (const v of this.V) if (v.held) { v.held = false; if (v.stage === 1 || v.stage === 2) v.stage = 3; }
   }
   panic() {
-    this.sus = false;
+    this.sus = false; this.K = []; this.aN = -1; this.aG = -1;
     for (const v of this.V) { v.pend = null; v.held = false; if (v.stage !== 0) v.stage = 4; }
   }
 
@@ -342,8 +363,18 @@ class NKSynth {
   }
 
   process(L, R, n) {
+    if ((this.p.arp | 0) !== this.aMode) this.arpMode(this.p.arp | 0);
     let i = 0;
-    while (i < n) { const b = Math.min(32, n - i); this.sub(L, R, i, b); i += b; }
+    while (i < n) {
+      let b = Math.min(32, n - i);
+      if (this.aMode) {
+        const st = this.sr * 60 / NKSynth.bpm(this.p.atempo) * NKSynth.stepBeats(this.p.astep | 0);
+        if (this.K.length) { if (this.aT > st) this.aT = st; if (this.aT < 1) { this.arpStep(); this.aG = Math.max(0.012 * this.sr, st * (0.05 + 0.95 * this.p.agate)); this.aT += st; } b = Math.min(b, Math.max(1, Math.ceil(this.aT))); }
+        if (this.aG >= 0) { if (this.aG < 1) this.arpOff(); else b = Math.min(b, Math.max(1, Math.ceil(this.aG))); }
+        this.aT = Math.max(this.K.length ? -1e9 : 0, this.aT - b); if (this.aG >= 0) this.aG = Math.max(0, this.aG - b);
+      }
+      this.sub(L, R, i, b); i += b;
+    }
   }
 
   sub(L, R, off, b) {
@@ -355,42 +386,41 @@ class NKSynth {
     s.filt += (p.filt - s.filt) * a; s.res += (p.res - s.res) * a;
     s.dtime += (p.dtime - s.dtime) * ad; s.dfb += (p.dfb - s.dfb) * a; s.dmix += (p.dmix - s.dmix) * a; s.vol += (p.vol - s.vol) * a;
     this.modS += (this.mod - this.modS) * a; this.bendS += (this.bend - this.bendS) * (1 - Math.exp(-b / (sr * 0.006)));
-    // --- LFO ---
-    const rate = NKSynth.rateHz(p.rate);
-    this.lph += rate * b / sr;
-    let wrapped = false; if (this.lph >= 1) { this.lph -= Math.floor(this.lph); wrapped = true; }
-    const ph = this.lph; let raw;
-    switch (p.shape | 0) {
-      case 0: raw = Math.sin(6.283185307179586 * ph); break;
-      case 1: raw = ph < 0.25 ? 4 * ph : ph < 0.75 ? 2 - 4 * ph : 4 * ph - 4; break;
-      case 2: raw = ph < 0.5 ? 1 : -1; break;
-      default:
-        if (wrapped || this.lrt === 0) this.lrt = Math.random() * 2 - 1 || 0.5;
-        this.lraw += (this.lrt - this.lraw) * Math.min(1, 1 - Math.exp(-b * rate * 8 / sr));
-        raw = this.lraw;
-    }
-    this.lout += (raw - this.lout) * (1 - Math.exp(-b / (sr * 0.004)));
-    const lfo = this.lout;
-    const dp = Math.max(0, Math.min(1, p.depth));
-    const d = dp + this.modS * (1 - dp);          // la modulation aumenta la profondità
-    const dest = p.dest | 0;
-    const semis = dest === 0 ? lfo * 12 * d * d : 0;  // da vibrato leggero a +/- 1 ottava
     const clamp = (x, lo, hi) => x < lo ? lo : x > hi ? hi : x;
-    const mAdd = dest === 1 ? lfo * d * 0.75 : 0; let sq = 0;
+    // --- un LFO per oscillatore: pitch, morph e livello agiscono solo sulla sua onda; filtro e delay sono comuni e si sommano ---
+    let sq = 0, aF = 0, aR = 0, aD = 0, aB = 0;
+    const any = this.O.some(O => p[O.k + 'depth'] > 0);            // la modulation agisce sugli LFO in uso (o su tutti, se nessuno lo e')
     for (const O of this.O) {
-      const m = clamp(s[O.k + 'morph'] + mAdd, 0, 1), l = s[O.k + 'lev'];
+      const rate = NKSynth.rateHz(p[O.k + 'rate']);
+      O.lph += rate * b / sr;
+      let wrapped = false; if (O.lph >= 1) { O.lph -= Math.floor(O.lph); wrapped = true; }
+      const ph = O.lph; let raw;
+      switch (p[O.k + 'shape'] | 0) {
+        case 0: raw = Math.sin(6.283185307179586 * ph); break;
+        case 1: raw = ph < 0.25 ? 4 * ph : ph < 0.75 ? 2 - 4 * ph : 4 * ph - 4; break;
+        case 2: raw = ph < 0.5 ? 1 : -1; break;
+        default:
+          if (wrapped || O.lrt === 0) O.lrt = Math.random() * 2 - 1 || 0.5;
+          O.lraw += (O.lrt - O.lraw) * Math.min(1, 1 - Math.exp(-b * rate * 8 / sr));
+          raw = O.lraw;
+      }
+      O.lout += (raw - O.lout) * (1 - Math.exp(-b / (sr * 0.004)));
+      const lfo = O.lout, dp = clamp(p[O.k + 'depth'], 0, 1), d = dp > 0 || !any ? dp + this.modS * (1 - dp) : 0, dest = p[O.k + 'dest'] | 0;
+      if (dest === 2) aF += lfo * d * 0.8; else if (dest === 3) aR += lfo * d * 0.5; else if (dest === 4) aD += lfo * d; else if (dest === 5) aB += lfo * d * 0.5;
+      const m = clamp(s[O.k + 'morph'] + (dest === 1 ? lfo * d * 0.75 : 0), 0, 1), l = s[O.k + 'lev'];
       O.m0 = f0 ? m : O.m1; O.m1 = m; O.tab = p[O.k + 'tab'] | 0;
-      O.r = Math.pow(2, (Math.round(p[O.k + 'semi']) + (s[O.k + 'fine'] - 0.5)) / 12);   // fine: +/- 50 centesimi
+      O.r = Math.pow(2, (Math.round(p[O.k + 'semi']) + (s[O.k + 'fine'] - 0.5) + (dest === 0 ? lfo * 12 * d * d : 0)) / 12);   // fine: +/- 50 centesimi; vibrato fino a +/- 1 ottava
       O.g0 = O.g1; O.g1 = l < 0.004 ? 0 : l * l / 0.64; sq += O.g1 * O.g1;                // 80 = volume pieno di un oscillatore
+      if (dest === 6) O.g1 *= 1 - d * (1 - lfo) * 0.5;
     }
     const nrm = 1 / Math.max(1, Math.sqrt(sq) / 1.6); for (const O of this.O) { O.g1 *= nrm; if (f0) O.g0 = O.g1; }
-    const fv = clamp((s.filt * 2 - 1) + (dest === 2 ? lfo * d * 0.8 : 0), -1, 1);
-    const res = clamp(s.res + (dest === 3 ? lfo * d * 0.5 : 0), 0, 1);
-    let dt = NKSynth.delaySec(s.dtime) * (dest === 4 ? Math.pow(2, lfo * d) : 1);
+    const fv = clamp((s.filt * 2 - 1) + aF, -1, 1);
+    const res = clamp(s.res + aR, 0, 1);
+    let dt = NKSynth.delaySec(s.dtime) * Math.pow(2, clamp(aD, -2, 2));
     dt = clamp(dt, 0.005, 1.0) * sr;
     const dtStart = f0 ? dt : this.dtPrev; this.dtPrev = dt;
-    const fb = NKSynth.fbAmt(clamp(s.dfb + (dest === 5 ? lfo * d * 0.5 : 0), 0, 1));
-    const gEnd = s.vol * s.vol * (dest === 6 ? 1 - d * (1 - lfo) * 0.5 : 1);
+    const fb = NKSynth.fbAmt(clamp(s.dfb + aB, 0, 1));
+    const gEnd = s.vol * s.vol;
     const gStart = f0 || this.lastG === null ? gEnd : this.lastG; this.lastG = gEnd;
     // --- filtro: coefficienti ---
     const lpf = Math.min(NKSynth.lpHz(Math.max(0, -fv)), 0.45 * sr), hpf = Math.min(NKSynth.hpHz(Math.max(0, fv)), 0.45 * sr);
@@ -402,7 +432,7 @@ class NKSynth {
     // --- voci ---
     const buf = this.buf; buf.fill(0, 0, b);
     const attInc = 1 / (NKSynth.attSec(p.att) * sr), relK = Math.exp(-6.9 / (NKSynth.relSec(p.rel) * sr)), stK = Math.exp(-6.9 / (0.004 * sr));
-    const bendSemis = this.bendS * 2, tune = Math.pow(2, (bendSemis + semis) / 12) / sr, env = this.env, vb = this.vb;
+    const bendSemis = this.bendS * 2, tune = Math.pow(2, bendSemis / 12) / sr, env = this.env, vb = this.vb;
     let nv = 0;
     for (const v of this.V) {
       if (v.stage === 0) continue;
@@ -530,15 +560,16 @@ const TB = [];
 (function next(i) { if (i > 7) return; setTimeout(() => { TB[i] = NKS.buildTable(i); if (E.ready) E.send({ t: 'tab', i, d: TB[i] }); next(i + 1); }, 20); })(1);
 
 /* ============ stato e parametri ============ */
-const OK = ['tab', 'morph', 'lev', 'semi', 'fine'];                      // parametri propri di ogni oscillatore
-const KEYS = [1, 2, 3].flatMap(o => OK.map(k => o + k)).concat(['att', 'rel', 'filt', 'res', 'dtime', 'dfb', 'dmix', 'rate', 'depth', 'vol', 'shape', 'dest']);
-const DEF = { att: 0.15, rel: 0.45, filt: 0.5, res: 0.15, dtime: 0.5, dfb: 0.35, dmix: 0.2, rate: 0.5, depth: 0, vol: 0.7, shape: 0, dest: 0 };
-for (const o of [1, 2, 3]) Object.assign(DEF, { [o + 'tab']: 0, [o + 'morph']: 0.25, [o + 'lev']: o === 1 ? 0.8 : 0, [o + 'semi']: 0, [o + 'fine']: 0.5 });
+const OK = ['tab', 'morph', 'lev', 'semi', 'fine', 'shape', 'dest', 'rate', 'depth'];                      // parametri propri di ogni oscillatore
+const KEYS = [1, 2, 3].flatMap(o => OK.map(k => o + k)).concat(['att', 'rel', 'filt', 'res', 'dtime', 'dfb', 'dmix', 'vol', 'arp', 'atempo', 'astep', 'aoct', 'agate']);
+const DEF = { att: 0.15, rel: 0.45, filt: 0.5, res: 0.15, dtime: 0.5, dfb: 0.35, dmix: 0.2, vol: 0.7, arp: 0, atempo: 0.613, astep: 3, aoct: 1, agate: 0.5 };
+for (const o of [1, 2, 3]) Object.assign(DEF, { [o + 'tab']: 0, [o + 'morph']: 0.25, [o + 'lev']: o === 1 ? 0.8 : 0, [o + 'semi']: 0, [o + 'fine']: 0.5, [o + 'shape']: 0, [o + 'dest']: 0, [o + 'rate']: 0.5, [o + 'depth']: 0 });
 const TABS = ['Classica', 'Armoniche', 'Organo', 'Voce', 'Sync', 'FM', 'Piega', 'Digitale'];
 const SHAPES = ['Sin', 'Tri', 'Qua', 'Cas'];
-const DESTS = ['Pitch', 'Morph', 'Filtro', 'Risonanza', 'Delay tempo', 'Delay feedback', 'Volume'];
+const DESTS = ['Pitch', 'Morph', 'Filtro', 'Risonanza', 'Delay tempo', 'Delay feedback', 'Livello'];
+const ARPS = ['Spento', 'Su', 'Giù', 'Su e giù', 'A caso', 'Come suonate'], STEPS = ['1/4', '1/8', '1/8T', '1/16', '1/32'];
 const S = Object.assign({}, DEF);
-let cur = null, dirty = false, osc = 1, page = 'p';
+let osc = 1, page = 'p';
 let pick = new Set(['1morph', 'filt', 'res', 'dmix']);
 
 const nf = (x, d) => x.toFixed(d).replace('.', ',');
@@ -552,6 +583,10 @@ const P = [
   { k: 'lev', n: 'Livello', f: t => t < 0.005 ? 'spento' : pct(t), o: 1 },
   { k: 'semi', n: 'Nota', f: sg, o: 1, c: 1, r: [-24, 24] },
   { k: 'fine', n: 'Fine', f: t => sg(Math.round(t * 100 - 50)), o: 1, c: 1 },
+  { k: 'shape', n: 'LFO forma', f: v => SHAPES[v], r: [0, 3], l: SHAPES, cells: 1, o: 1 },
+  { k: 'dest', n: 'LFO dest.', f: v => DESTS[v], r: [0, 6], l: DESTS, o: 1 },
+  { k: 'rate', n: 'LFO velocità', f: t => { const h = NKS.rateHz(t); return nf(h, h < 1 ? 2 : h < 10 ? 1 : 0) + ' Hz'; }, o: 1 },
+  { k: 'depth', n: 'LFO profond.', f: pct, o: 1 },
   { k: 'att', n: 'Attacco', f: t => fSec(NKS.attSec(t)) },
   { k: 'rel', n: 'Rilascio', f: t => fSec(NKS.relSec(t)) },
   { k: 'filt', n: 'Filtro', f: t => { const f = NKS.filtVal(t); return Math.abs(f) < 0.03 ? 'aperto' : (f < 0 ? 'LP ' : 'HP ') + Math.round(Math.abs(f) * 100); }, c: 1 },
@@ -559,11 +594,12 @@ const P = [
   { k: 'dtime', n: 'Delay tempo', f: t => fSec(NKS.delaySec(t)) },
   { k: 'dfb', n: 'Delay feedb.', f: pct },
   { k: 'dmix', n: 'Delay mix', f: pct },
-  { k: 'shape', n: 'LFO forma', f: v => SHAPES[v], r: [0, 3], l: SHAPES, cells: 1 },
-  { k: 'dest', n: 'LFO dest.', f: v => DESTS[v], r: [0, 6], l: DESTS },
-  { k: 'rate', n: 'LFO velocità', f: t => { const h = NKS.rateHz(t); return nf(h, h < 1 ? 2 : h < 10 ? 1 : 0) + ' Hz'; } },
-  { k: 'depth', n: 'LFO profond.', f: pct },
   { k: 'vol', n: 'Volume', f: pct },
+  { k: 'arp', n: 'Arpeggio', f: v => ARPS[v], r: [0, 5], l: ARPS },
+  { k: 'atempo', n: 'Arp. tempo', f: t => Math.round(NKS.bpm(t)) + ' bpm' },
+  { k: 'astep', n: 'Arp. passo', f: v => STEPS[v], r: [0, 4], l: STEPS, cells: 1 },
+  { k: 'aoct', n: 'Arp. ottave', f: v => v + '', r: [1, 4], l: ['1', '2', '3', '4'], cells: 1 },
+  { k: 'agate', n: 'Arp. durata', f: pct },
 ];
 const PK = {}; for (const p of P) if (p.o) for (const o of [1, 2, 3]) PK[o + p.k] = p; else PK[p.k] = p;
 const key = p => p.o ? osc + p.k : p.k;
@@ -585,7 +621,6 @@ let saveTimer = 0;
 function setParam(k, v, fromUI) {
   S[k] = v;
   E.send({ t: 'p', k, v });
-  if (fromUI && !dirty) { dirty = true; presetSelRefresh(); }
   refresh(k);
   clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 400);
 }
@@ -624,8 +659,8 @@ faders.W = 0;
 for (const p of P) {
   const row = el('div', p.l ? 'row sel' : 'row'); const [b, updPick] = mkPick(p); row.append(b, el('span', 'lab', p.n));
   if (p.cells) {
-    const c = el('div', 'cells'); const bs = p.l.map((n, i) => { const x = el('button', 'cellbtn c', n); x.onclick = () => setParam(key(p), i, true); c.appendChild(x); return x; }); row.appendChild(c);
-    faders[p.k] = { upd: () => { bs.forEach((x, i) => x.setAttribute('aria-pressed', i === S[key(p)] ? 'true' : 'false')); updPick(); } };
+    const c = el('div', 'cells'); const bs = p.l.map((n, i) => { const x = el('button', 'cellbtn c', n); x.onclick = () => setParam(key(p), p.r[0] + i, true); c.appendChild(x); return x; }); row.appendChild(c);
+    faders[p.k] = { upd: () => { bs.forEach((x, i) => x.setAttribute('aria-pressed', p.r[0] + i === S[key(p)] ? 'true' : 'false')); updPick(); } };
   } else if (p.l) {
     const w = el('div', 'gz-select'); const s = el('select'); s.setAttribute('aria-label', p.n);
     p.l.forEach((n, i) => { const o = el('option', null, n); o.value = i; s.appendChild(o); });
@@ -720,53 +755,14 @@ function layout() {
 $('mode').onclick = () => { const o = Object.keys(PAGES); page = o[(o.indexOf(page) + 1) % 3]; layout(); saveState(); };
 new ResizeObserver(() => { if (layout.ready) layout(); }).observe($('app'));
 
-/* preset */
-const fp = (name, v) => ({ name, v: Object.assign({}, DEF, { att: 0.05 }, v) });
-const FACTORY = [
-  fp('Morbido', { '1morph': 0.1, att: 0.72, rel: 0.85, filt: 0.38, dtime: 0.55, dfb: 0.4, dmix: 0.3, rate: 0.55, depth: 0.12 }),
-  fp('Pizzico', { '1morph': 0.5, att: 0.02, filt: 0.3, res: 0.35, dfb: 0.45, dmix: 0.35 }),
-  fp('Basso', { '1morph': 0.72, rel: 0.4, filt: 0.2, res: 0.3, dtime: 0.4, dfb: 0.2, dmix: 0.1, vol: 0.75 }),
-  fp('Onda', { '1morph': 0.6, att: 0.35, rel: 0.7, res: 0.2, dtime: 0.6, dfb: 0.5, dmix: 0.35, rate: 0.45, depth: 0.6, shape: 1, dest: 1 }),
-  fp('Coro', { '1morph': 0.5, '2morph': 0.5, '2lev': 0.7, '2fine': 0.62, '3morph': 0.5, '3lev': 0.7, '3fine': 0.39, att: 0.5, rel: 0.75, filt: 0.36, dmix: 0.3 }),
-  fp('Campana', { '1tab': 5, '1morph': 0.35, '2tab': 1, '2morph': 0.45, '2lev': 0.4, '2semi': 12, '2fine': 0.53, att: 0, rel: 0.85, dtime: 0.6, dfb: 0.5, dmix: 0.35 }),
-  fp('Vocale', { '1tab': 3, '1morph': 0.2, '2tab': 3, '2morph': 0.5, '2lev': 0.5, '2fine': 0.57, att: 0.45, rel: 0.7, rate: 0.35, depth: 0.45, dest: 1, dmix: 0.3 }),
-  fp('Strappo', { '1tab': 4, '1morph': 0.3, '2morph': 0.75, '2lev': 0.6, '2semi': -12, rel: 0.4, filt: 0.4, res: 0.3, rate: 0.4, depth: 0.4, dest: 1, dmix: 0.25 }),
-];
-let user = [];
-const prow = el('div', 'btnrow pre'); const psW = el('div', 'gz-select'); const psel = el('select'); psel.setAttribute('aria-label', 'Preset'); psW.appendChild(psel);
-const bSave = el('button', 'cellbtn c', 'Salva'); const bFile = el('button', 'cellbtn c', 'File');
-prow.append(psW, bSave, bFile); params.appendChild(prow);
-function presetSelRefresh() {
-  psel.textContent = '';
-  if (dirty || !cur) { const o = el('option', null, dirty ? 'Modificato' : 'Preset'); o.value = '__mod'; psel.appendChild(o); }
-  const g1 = el('optgroup'); g1.label = 'Di fabbrica'; FACTORY.forEach((p, i) => { const o = el('option', null, p.name); o.value = 'f' + i; g1.appendChild(o); }); psel.appendChild(g1);
-  if (user.length) { const g2 = el('optgroup'); g2.label = 'Miei'; user.forEach((p, i) => { const o = el('option', null, p.name); o.value = 'u' + i; g2.appendChild(o); }); psel.appendChild(g2); }
-  psel.value = (!dirty && cur) ? cur : '__mod';
-}
-function findPreset(id) { return id[0] === 'f' ? FACTORY[+id.slice(1)] : user[+id.slice(1)]; }
-function applyValues(v) { for (const k of KEYS) if (v[k] != null) { S[k] = v[k]; E.send({ t: 'p', k, v: v[k] }); } updAll(); wantWave = true; live().forEach(liveUpd); }
-psel.onchange = () => { if (psel.value === '__mod') return; const p = findPreset(psel.value); if (!p) return; cur = psel.value; dirty = false; applyValues(p.v); presetSelRefresh(); saveState(); };
-
 /* stato MIDI e note */
-const st = el('div', 'status'); const stDot = el('span', 'gz-dot gz-dot--off'); const stDev = el('span', 'dev', 'MIDI…'); const stNt = el('span', 'nt'); st.append(stDot, stDev, stNt); pane.appendChild(st);
-/* tastiera piccola con tutti i tasti MIDI (Do-1 .. Sol9): mostra le note in arrivo, e si può anche toccare */
-const keys = el('div', 'keys'); keys.id = 'keys'; pane.appendChild(keys);
-const keyEls = {}; let nW = 0; const BLK = new Set([1, 3, 6, 8, 10]);
-for (let n = 0; n < 128; n++) if (!BLK.has(n % 12)) nW++;
-{ let wi = 0;
-  for (let n = 0; n < 128; n++) {
-    const k = el('div', BLK.has(n % 12) ? 'bk' : 'wk'); k.dataset.n = n; keyEls[n] = k;
-    if (BLK.has(n % 12)) { const w = 100 / nW * 0.62; k.style.width = w + '%'; k.style.left = (wi * 100 / nW - w / 2) + '%'; } else wi++;
-    keys.appendChild(k);
-  }
-  keys.querySelectorAll('.wk')[nW - 1].style.borderRight = '0';
-}
+const st = el('div', 'status'); const stDot = el('span', 'gz-dot gz-dot--off'); const stDev = el('span', 'dev', 'MIDI…'); const stNt = el('span', 'nt'); st.append(stDot, stDev, stNt); params.appendChild(st);
 let oct = 4; const baseNote = () => 12 * (oct + 1); const octUpd = () => {}; function setOct(n) { oct = Math.max(0, Math.min(8, n)); }
 
 /* ============ note: un solo punto d'ingresso, con conteggio per sorgente ============ */
 const down = new Map();            // sorgente -> nota
 const count = new Map();           // nota -> quante sorgenti la tengono
-let lastNote = null;
+const vels = new Map();
 const NN = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const noteName = n => NN[n % 12] + (Math.floor(n / 12) - 1);
 function pressNote(src, n, vel) {
@@ -774,52 +770,33 @@ function pressNote(src, n, vel) {
   if (down.has(src)) releaseNote(src);
   down.set(src, n); const c = (count.get(n) || 0) + 1; count.set(n, c);
   if (E.ready) E.send({ t: 'on', n, v: vel });
-  lastNote = noteName(n) + ' · ' + Math.round(vel); notesUpd(); markKey(n, true);
+  vels.set(n, Math.round(vel)); notesUpd();
 }
 function releaseNote(src) {
   if (!down.has(src)) return; const n = down.get(src); down.delete(src);
-  const c = (count.get(n) || 1) - 1; if (c <= 0) { count.delete(n); E.send({ t: 'off', n }); markKey(n, false); } else count.set(n, c);
+  const c = (count.get(n) || 1) - 1; if (c <= 0) { count.delete(n); E.send({ t: 'off', n }); } else count.set(n, c);
   notesUpd();
 }
 function releaseSource(prefix) { for (const s of [...down.keys()]) if (s.startsWith(prefix)) releaseNote(s); }
-function allOff() { down.clear(); count.clear(); E.send({ t: 'panic' }); for (const k of keys.querySelectorAll('.on')) k.classList.remove('on'); sus = false; notesUpd(); }
-function markKey(n, on) { if (keyEls[n]) keyEls[n].classList.toggle('on', on); }
+function allOff() { down.clear(); count.clear(); E.send({ t: 'panic' }); sus = false; notesUpd(); }
+
 let sus = false, bendV = 0, modV = 0;
 function notesUpd() {
   const ns = [...count.keys()].sort((a, b) => a - b).map(noteName);
-  let t = '', it = false;
-  if (ns.length) t = ns.join(' '); else if (lastNote) { t = lastNote; it = true; }
+  const t = ns.length === 1 ? ns[0] + ' · vel ' + vels.get([...count.keys()][0]) : ns.join(' ');
   const ex = []; if (sus) ex.push('sus'); if (Math.abs(bendV) > 0.02) ex.push('bend ' + (bendV > 0 ? '+' : '') + nf(bendV * 2, 1)); if (modV > 0.01) ex.push('mod ' + Math.round(modV * 127));
-  stNt.textContent = (ex.length ? ex.join(' · ') + (t ? ' · ' : '') : '') + t; stNt.classList.toggle('it', it && !ex.length);
+  stNt.textContent = (ex.length ? ex.join(' · ') + (t ? ' · ' : '') : '') + t;
   const mt = $('midTxt'), on = M.ports.size > 0; $('midDot').classList.toggle('gz-dot--off', !on); mt.textContent = ns.length ? ns.join(' ') : on ? [...M.ports.values()][0].name : 'MIDI assente'; mt.classList.toggle('it', !ns.length && !on);
 }
 
-/* ============ tasti a schermo (multitouch, anche glissando) ============ */
-const ptr = new Map();
-function noteAt(x, y) {
-  const r = keys.getBoundingClientRect(); if (y < r.top || y > r.bottom || x < r.left || x > r.right) return null;
-  const e = document.elementFromPoint(x, y); const k = e && e.closest && e.closest('[data-n]'); return k && keys.contains(k) ? +k.dataset.n : null;
-}
-const velAt = (y) => { const r = keys.getBoundingClientRect(); return Math.round(48 + 79 * Math.max(0, Math.min(1, (y - r.top) / r.height))); };
-const keyDown = e => {
-  e.preventDefault(); const n = noteAt(e.clientX, e.clientY); if (n == null) return;
-  keys.setPointerCapture(e.pointerId); ptr.set(e.pointerId, n); pressNote('s:' + e.pointerId, n, velAt(e.clientY));
-};
-keys.addEventListener('pointerdown', keyDown);
-/* i browser spostano da soli un tocco vicino al bordo sul pulsante accanto: se il dito era sui tasti o su un
-   comando dal vivo, il tocco torna li' e la barra non cambia pagina */
+/* i browser spostano da soli un tocco vicino al bordo sul pulsante accanto: se il dito era su un
+   comando, il tocco torna li' e la barra non cambia pagina */
 const barEl = document.querySelector('.gz-bar'); let stray = false;
 barEl.addEventListener('pointerdown', e => {
   const real = document.elementFromPoint(e.clientX, e.clientY); stray = !!real && !barEl.contains(real); if (!stray) return;
-  e.stopPropagation(); if (page !== 'p') liveDown(e, real); else if (keys.contains(real)) keyDown(e);
+  e.stopPropagation(); if (page !== 'p') liveDown(e, real);
 }, true);
 barEl.addEventListener('click', e => { if (stray) { e.stopPropagation(); e.preventDefault(); stray = false; } }, true);
-keys.addEventListener('pointermove', e => {
-  if (!ptr.has(e.pointerId)) return; const n = noteAt(e.clientX, e.clientY); if (n == null || n === ptr.get(e.pointerId)) return;
-  ptr.set(e.pointerId, n); pressNote('s:' + e.pointerId, n, velAt(e.clientY));
-});
-const kend = e => { if (ptr.delete(e.pointerId)) releaseNote('s:' + e.pointerId); };
-keys.addEventListener('pointerup', kend); keys.addEventListener('pointercancel', kend); keys.addEventListener('lostpointercapture', kend);
 /* tastiera del computer (comodo sul desktop) */
 const KMAP = 'awsedftgyhujk'; const kdown = new Set();
 addEventListener('keydown', e => {
@@ -862,8 +839,8 @@ function midiScan() {
 function midiUpd() {
   notesUpd();
   const names = [...M.ports.values()].map(p => p.name);
-  if (M.state === 'unsupported') { stDot.classList.add('gz-dot--off'); stDev.textContent = 'MIDI assente · tasti a schermo'; stDev.classList.add('it'); }
-  else if (M.state === 'denied') { stDot.classList.add('gz-dot--off'); stDev.textContent = 'MIDI non consentito · tasti a schermo'; stDev.classList.add('it'); }
+  if (M.state === 'unsupported') { stDot.classList.add('gz-dot--off'); stDev.textContent = 'MIDI assente'; stDev.classList.add('it'); }
+  else if (M.state === 'denied') { stDot.classList.add('gz-dot--off'); stDev.textContent = 'MIDI non consentito'; stDev.classList.add('it'); }
   else if (names.length) { stDot.classList.remove('gz-dot--off'); stDev.textContent = names.join(', '); stDev.classList.remove('it'); }
   else { stDot.classList.add('gz-dot--off'); stDev.textContent = 'MIDI in attesa · collega la tastiera'; stDev.classList.add('it'); }
 }
@@ -890,7 +867,7 @@ async function startAudio() {
 startEl.addEventListener('click', startAudio);
 document.addEventListener('visibilitychange', () => { if (document.hidden) allOff(); else if (E.ctx && E.ctx.state !== 'running') { E.ctx.resume().catch(() => {}); } });
 addEventListener('pagehide', allOff);
-addEventListener('blur', () => { releaseSource('s:'); releaseSource('k:'); });
+addEventListener('blur', () => { releaseSource('k:'); });
 
 /* ============ forma d'onda ============ */
 let wantWave = true, liveM = null; const drawn = ['', '', ''];
@@ -906,14 +883,14 @@ function drawWave(o, m) {
   const b = oscB[o - 1], W = b.clientWidth, H = b.clientHeight; if (!W || !H) return; const off = S[o + 'lev'] < 0.005, tb = S[o + 'tab'];
   b.children[2].hidden = !off; b.children[0].style.display = off ? 'none' : ''; if (off) return;
   const n = 220, y = []; let pk = 0; for (let i = 0; i <= n; i++) { const ph = (i / n * 2) % 1, v = tb ? NKS.shape(tb, ph, m) : wf(ph, m); y.push(v); pk = Math.max(pk, Math.abs(v)); }
-  let d = ''; for (let i = 0; i <= n; i++) d += (i ? 'L' : 'M') + (20 + (W - 27) * i / n).toFixed(1) + ' ' + (H / 2 - y[i] / (pk || 1) * (H / 2 - 7)).toFixed(1);
+  let d = ''; for (let i = 0; i <= n; i++) d += (i ? 'L' : 'M') + (26 + (W - 33) * i / n).toFixed(1) + ' ' + (H / 2 - y[i] / (pk || 1) * (H / 2 - 5)).toFixed(1);
   b.children[0].firstChild.setAttribute('d', d);
 }
 function frame() {
-  if (page === 'p') for (const o of [1, 2, 3]) { const m = liveM ? liveM[o - 1] : S[o + 'morph'], id = Math.round(m * 200) + '|' + S[o + 'tab'] + '|' + (S[o + 'lev'] < 0.005); if (wantWave || id !== drawn[o - 1]) { drawWave(o, m); drawn[o - 1] = id; } }
+  if (page === 'p') for (const o of [1, 2, 3]) { const m = liveM && S[o + 'dest'] === 1 ? liveM[o - 1] : S[o + 'morph'], id = Math.round(m * 200) + '|' + S[o + 'tab'] + '|' + (S[o + 'lev'] < 0.005); if (wantWave || id !== drawn[o - 1]) { drawWave(o, m); drawn[o - 1] = id; } }
   wantWave = false; requestAnimationFrame(frame);
 }
-function onStat(d) { liveM = S.dest === 1 && d.v ? d.m : null; if (d.l) { limT = performance.now(); } }
+function onStat(d) { liveM = d.v ? d.m : null; if (d.l) { limT = performance.now(); } }
 let limT = 0;
 
 /* ============ avvisi, tema ============ */
@@ -922,90 +899,39 @@ function notice(t) { const n = $('notice'); n.textContent = t; n.classList.add('
 function setTheme(t) { document.documentElement.dataset.theme = t; $('tc').content = t === 'dark' ? '#000000' : '#ffffff'; wantWave = true; try { localStorage.setItem('syn1.theme', t); } catch (e) {} }
 $('theme').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 
-/* ============ modale ============ */
-const modal = $('modal'), mbox = $('mbox');
-function openModal(title, nodes, acts) {
-  mbox.textContent = ''; mbox.appendChild(el('div', 'mt upper', title)); nodes.forEach(n => mbox.appendChild(n));
-  const a = el('div', 'acts'); acts.forEach(([t, f, keep]) => { const b = el('button', 'gz-btn', t); b.onclick = () => { if (!keep) closeModal(); f && f(); }; a.appendChild(b); }); mbox.appendChild(a); modal.hidden = false; return a;
-}
-function closeModal() { modal.hidden = true; mbox.textContent = ''; }
-modal.addEventListener('pointerdown', e => { if (e.target === modal) closeModal(); });
-
-/* ============ preset utente: salva, esporta, importa ============ */
 const clamp01 = x => Math.max(0, Math.min(1, +x));
-function cleanPreset(p) {
-  if (!p || typeof p.name !== 'string' || !p.v || typeof p.v !== 'object') return null;
-  const q = Object.assign({}, p.v); if (q['1morph'] === undefined && q.morph !== undefined) q['1morph'] = q.morph;   // preset della prima versione
-  const v = {}; for (const k of KEYS) { const x = typeof q[k] === 'number' ? q[k] : NaN, r = PK[k].r; v[k] = isFinite(x) ? (r ? Math.max(r[0], Math.min(r[1], Math.round(x))) : clamp01(x)) : DEF[k]; }
-  return { name: p.name.trim().slice(0, 28) || 'Preset', v };
-}
-function saveUser() { try { localStorage.setItem('syn1.user', JSON.stringify(user)); } catch (e) { notice('Errore — memoria piena o bloccata'); } }
-bSave.onclick = () => {
-  const inp = el('input'); inp.type = 'text'; inp.maxLength = 28; inp.setAttribute('aria-label', 'Nome del preset'); inp.autocapitalize = 'sentences'; inp.autocomplete = 'off';
-  inp.value = cur && cur[0] === 'u' && user[+cur.slice(1)] ? user[+cur.slice(1)].name : 'Preset ' + (user.length + 1);
-  openModal('Salva preset', [el('p', null, 'Il preset resta su questo telefono. Se il nome esiste già viene sostituito.'), inp], [['Salva', () => {
-    const name = inp.value.trim().slice(0, 28) || 'Preset'; const v = {}; KEYS.forEach(k => v[k] = S[k]);
-    const i = user.findIndex(p => p.name === name); if (i >= 0) user[i] = { name, v }; else user.push({ name, v });
-    saveUser(); cur = 'u' + user.findIndex(p => p.name === name); dirty = false; presetSelRefresh(); saveState(); notice('preset salvato');
-  }], ['Annulla']]);
-  setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 60);
-};
-bFile.onclick = () => {
-  const isU = cur && cur[0] === 'u' && !dirty;
-  const inf = el('p', null, 'Esporta i tuoi preset in un file, oppure importane da un file salvato prima. ' + (user.length ? user.length + ' preset personali.' : 'Non hai ancora preset personali.'));
-  const acts = [['Esporta', exportUser, true], ['Importa', () => fileIn.click(), true]];
-  if (isU) acts.push(['Elimina «' + user[+cur.slice(1)].name + '»', () => { user.splice(+cur.slice(1), 1); saveUser(); cur = null; dirty = true; presetSelRefresh(); closeModal(); notice('preset eliminato'); }, true]);
-  acts.push(['Chiudi', closeModal, true]);
-  openModal('File preset', [inf], acts);
-};
-const fileIn = el('input'); fileIn.type = 'file'; fileIn.accept = '.json,application/json'; fileIn.style.display = 'none'; document.body.appendChild(fileIn);
-fileIn.onchange = () => {
-  const f = fileIn.files && fileIn.files[0]; if (!f) return; const r = new FileReader();
-  r.onload = () => {
-    try {
-      const j = JSON.parse(r.result); if (!j || j.app !== 'syn1' || !Array.isArray(j.presets)) throw 0;
-      let n = 0; for (const p0 of j.presets.slice(0, 200)) { const p = cleanPreset(p0); if (!p) continue; const i = user.findIndex(q => q.name === p.name); if (i >= 0) user[i] = p; else user.push(p); n++; }
-      if (user.length > 200) user = user.slice(-200);
-      saveUser(); presetSelRefresh(); closeModal(); notice(n + (n === 1 ? ' preset importato' : ' preset importati'));
-    } catch (e) { notice('Errore — il file non è valido'); }
-    fileIn.value = '';
-  };
-  r.readAsText(f);
-};
-async function exportUser() {
-  const data = JSON.stringify({ app: 'syn1', version: 2, presets: user }, null, 1);
-  const name = 'syn1-preset.json';
-  try {
-    const file = new File([data], name, { type: 'application/json' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'SYN-1 preset' }); notice('preset esportati'); return; }
-  } catch (e) { if (e && e.name === 'AbortError') return; }
-  const a = el('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); notice('preset esportati');
+/* legge uno stato salvato, anche delle versioni precedenti (un solo oscillatore, un solo LFO) */
+function cleanState(v0) {
+  const q = Object.assign({}, v0), v = {}; if (q['1morph'] === undefined) q['1morph'] = q.morph;
+  if (q['1rate'] === undefined && q.rate !== undefined) for (const o of [1, 2, 3]) { const own = q.dest < 2 || q.dest > 5; q[o + 'rate'] = q.rate; q[o + 'shape'] = q.shape; if (o === 1 || own) { q[o + 'dest'] = q.dest; q[o + 'depth'] = q.depth; } }
+  for (const k of KEYS) { const x = typeof q[k] === 'number' ? q[k] : NaN, r = PK[k].r; v[k] = isFinite(x) ? (r ? Math.max(r[0], Math.min(r[1], Math.round(x))) : clamp01(x)) : DEF[k]; }
+  return v;
 }
 
 /* ============ salvataggio dello stato ============ */
-function saveState() { try { localStorage.setItem('syn1.state', JSON.stringify({ S, cur, dirty, osc, page, pick: [...pick] })); } catch (e) {} }
+function saveState() { try { localStorage.setItem('syn1.state', JSON.stringify({ S, osc, page, pick: [...pick] })); } catch (e) {} }
 function loadState() {
-  try { const u = JSON.parse(localStorage.getItem('syn1.user') || '[]'); user = (Array.isArray(u) ? u : []).map(cleanPreset).filter(Boolean); } catch (e) { user = []; }
+
   try { const th = localStorage.getItem('syn1.theme'); if (th === 'light' || th === 'dark') setTheme(th); else setTheme(matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); } catch (e) { setTheme('dark'); }
   try {
     const j = JSON.parse(localStorage.getItem('syn1.state') || 'null');
-    if (j && j.S) { const p = cleanPreset({ name: 'x', v: j.S }); Object.assign(S, p.v); cur = j.cur && findPreset(j.cur) ? j.cur : null; dirty = !!j.dirty; if (j.osc >= 1 && j.osc <= 3) osc = j.osc | 0; if (j.page in PAGES) page = j.page; if (Array.isArray(j.pick)) pick = new Set(j.pick.filter(k => PK[k])); }
-    else { cur = 'f0'; dirty = false; Object.assign(S, FACTORY[0].v); }
-  } catch (e) { cur = 'f0'; Object.assign(S, FACTORY[0].v); }
+    if (j && j.S) { Object.assign(S, cleanState(j.S)); if (j.osc >= 1 && j.osc <= 3) osc = j.osc | 0; if (j.page in PAGES) page = j.page;
+      if (Array.isArray(j.pick)) pick = new Set(j.pick.map(k => ['rate', 'depth', 'shape', 'dest'].includes(k) ? '1' + k : k).filter(k => PK[k])); }
+  } catch (e) {}
 }
-loadState(); oscSel(); presetSelRefresh(); octUpd(); midiUpd(); layout(); layout.ready = true; requestAnimationFrame(frame);
+loadState(); oscSel(); octUpd(); midiUpd(); layout(); layout.ready = true; requestAnimationFrame(frame);
 /* ============ blocco di zoom, scorrimento, selezione ============ */
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault()));
 document.addEventListener('touchmove', e => { if (!(e.target.closest && e.target.closest('input,select'))) e.preventDefault(); }, { passive: false });
 /* suonare o regolare non deve mai diventare un clic sul pulsante vicino (il browser lo sposta da solo) */
-for (const x of [keys, bandsEl, ringsEl, ...params.querySelectorAll('.rail')]) for (const t of ['touchstart', 'touchend']) x.addEventListener(t, e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+for (const x of [bandsEl, ringsEl, ...params.querySelectorAll('.rail')]) for (const t of ['touchstart', 'touchend']) x.addEventListener(t, e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
 document.addEventListener('dblclick', e => e.preventDefault());
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('selectstart', e => { if (!(e.target.closest && e.target.closest('input'))) e.preventDefault(); });
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
 }
-window.SYN = { E, TB, get pick() { return pick; }, get page() { return page; }, S, down, count, M, setParam, applyValues, FACTORY, get user() { return user; } };   // per le prove
+window.SYN = { E, TB, S, down, count, M, setParam, get pick() { return pick; }, get page() { return page; } };   // per le prove
 </script>
 </body>
 </html>
